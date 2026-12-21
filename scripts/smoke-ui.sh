@@ -99,14 +99,13 @@ wait_for_text 'Emery Cole'
 wait_until_absent 'Mira Chen'
 tap_text 'Close search'
 
-# Keypad + T9 matching
-tap_text 'Open keypad'
-wait_for_text 'Enter number'
+# Keypad dock tab + T9 matching
+tap_text Keypad
+wait_for_text '1'
 tap_text 6
 tap_text 4
 tap_text 7
 wait_for_text 'Mira Chen'
-tap_text 'Close keypad'
 
 # Contacts tab -> tap contact -> Active Caller Menu
 tap_text Contacts

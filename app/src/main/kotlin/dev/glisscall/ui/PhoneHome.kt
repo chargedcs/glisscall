@@ -8,16 +8,11 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -61,7 +56,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -105,6 +99,7 @@ private val PhoneDockTabs = listOf(
     DockTabItem("recents", "Recents", "Recent calls", Symbol.Recents),
     DockTabItem("contacts", "Contacts", "Contacts", Symbol.Contact),
     DockTabItem("settings", "Settings", "Settings", Symbol.Settings),
+    DockTabItem("keypad", "Keypad", "Keypad", Symbol.Keypad),
 )
 
 private val PhoneSourceLinks = listOf(
@@ -168,7 +163,6 @@ internal fun PhoneHome(
     val queryState = remember { TextFieldState() }
     val query = queryState.text.toString()
 
-    var keypadOpen by remember { mutableStateOf(false) }
     var dialDigits by remember { mutableStateOf("") }
     var detailGroup by remember { mutableStateOf<RecentCallGroup?>(null) }
     var actionGroup by remember { mutableStateOf<RecentCallGroup?>(null) }
@@ -178,20 +172,27 @@ internal fun PhoneHome(
     LaunchedEffect(initialDialDigits) {
         if (!initialDialDigits.isNullOrEmpty()) {
             dialDigits = initialDialDigits
-            keypadOpen = true
+            activeTabIndex = 3
             onConsumeDialDigits()
         }
     }
     LaunchedEffect(openKeypadSignal) {
-        if (openKeypadSignal > 0) keypadOpen = true
+        if (openKeypadSignal > 0) activeTabIndex = 3
     }
 
     val recentsScroll = rememberLazyListState()
     val contactsScroll = rememberLazyListState()
     val settingsScroll = rememberLazyListState()
-    val haze = rememberHazeState()
-    val input = remember(haze) {
-        HazeInput.Sources(state = haze, retention = HazeSourceRetention.ClearWhenUnavailable)
+
+    // Dedicated sibling backdrop haze (Atmosphere only) to eliminate recursive self-capture in GlassSegmentedTabs
+    val backdropHaze = rememberHazeState()
+    val backdropInput = remember(backdropHaze) {
+        HazeInput.Sources(state = backdropHaze, retention = HazeSourceRetention.ClearWhenUnavailable)
+    }
+    // Content haze wraps scrolled lists/tabs for the floating top pill and bottom dock
+    val contentHaze = rememberHazeState()
+    val contentInput = remember(contentHaze) {
+        HazeInput.Sources(state = contentHaze, retention = HazeSourceRetention.ClearWhenUnavailable)
     }
 
     val topScrimRampPx = with(density) { 44.dp.toPx() }
@@ -200,7 +201,8 @@ internal fun PhoneHome(
             val state = when (activeTabIndex) {
                 0 -> recentsScroll
                 1 -> contactsScroll
-                else -> settingsScroll
+                2 -> settingsScroll
+                else -> return@derivedStateOf 0f
             }
             if (state.firstVisibleItemIndex > 0) 1f
             else (state.firstVisibleItemScrollOffset / topScrimRampPx).coerceIn(0f, 1f)
@@ -212,12 +214,11 @@ internal fun PhoneHome(
         label = "Top scrim alpha",
     )
 
-    val overlayActive = actionGroup != null || detailGroup != null || keypadOpen
+    val overlayActive = actionGroup != null || detailGroup != null
     BackHandler(overlayActive || searching || activeTabIndex != 0) {
         when {
             actionGroup != null -> actionGroup = null
             detailGroup != null -> detailGroup = null
-            keypadOpen -> keypadOpen = false
             searching -> {
                 searching = false
                 queryState.clearText()
@@ -239,8 +240,10 @@ internal fun PhoneHome(
             Modifier.fillMaxSize()
                 .then(if (!overlayActive) Modifier else Modifier.clearAndSetSemantics {}),
         ) {
-            Box(Modifier.fillMaxSize().hazeSource(haze)) {
-                Atmosphere(Modifier.fillMaxSize())
+            Box(Modifier.fillMaxSize().hazeSource(contentHaze)) {
+                Box(Modifier.fillMaxSize().hazeSource(backdropHaze)) {
+                    Atmosphere(Modifier.fillMaxSize())
+                }
                 AnimatedContent(
                     targetState = activeTabIndex,
                     transitionSpec = {
@@ -255,9 +258,10 @@ internal fun PhoneHome(
                     },
                     label = "Phone dock tab switch",
                 ) { tabIndex ->
+                    val baseTop = topInset + 77.dp + if (activeCall != null) 46.dp else 0.dp
                     when (tabIndex) {
                         0 -> RecentsTab(
-                            input = input,
+                            input = backdropInput,
                             groups = recents,
                             filterIndex = recentsFilterIndex,
                             onFilterChange = { recentsFilterIndex = it },
@@ -268,7 +272,7 @@ internal fun PhoneHome(
                             searching = searching,
                             loading = recentsLoading,
                             error = error,
-                            topPadding = topInset + 77.dp + if (activeCall != null) 46.dp else 0.dp,
+                            topPadding = baseTop,
                             compact = compact,
                             onRequestCallLogPermission = onRequestCallLogPermission,
                             onCallGroup = { group ->
@@ -288,7 +292,7 @@ internal fun PhoneHome(
                             hasPermission = hasContactsPermission,
                             query = query,
                             searching = searching,
-                            topPadding = topInset + 77.dp + if (activeCall != null) 46.dp else 0.dp,
+                            topPadding = baseTop,
                             compact = compact,
                             permissionDescription = "Allow Contacts access to browse your contacts and place calls with one tap.",
                             onRequestPermission = onRequestContactsPermission,
@@ -305,7 +309,7 @@ internal fun PhoneHome(
                             },
                             listState = contactsScroll,
                         )
-                        else -> SettingsTabLayout(
+                        2 -> SettingsTabLayout(
                             appName = "Glisscall",
                             versionName = BuildConfig.VERSION_NAME,
                             defaultThemeLabel = "Glisscall green",
@@ -323,7 +327,7 @@ internal fun PhoneHome(
                             onRequestContactsPermission = onRequestContactsPermission,
                             contactsDenied = contactsDenied,
                             onOpenLink = onOpenLink,
-                            topPadding = topInset + 77.dp + if (activeCall != null) 46.dp else 0.dp,
+                            topPadding = baseTop,
                             extraSections = {
                                 item(key = "settings-calling") {
                                     SettingsSectionCard {
@@ -370,6 +374,21 @@ internal fun PhoneHome(
                             },
                             listState = settingsScroll,
                         )
+                        else -> KeypadTab(
+                            digits = dialDigits,
+                            contacts = directoryContacts,
+                            playTones = dialpadTones,
+                            enableHaptics = keypadHaptics,
+                            topPadding = baseTop,
+                            compact = compact,
+                            onDigitsChange = { dialDigits = it },
+                            onPlaceCall = { number ->
+                                dialDigits = ""
+                                onPlaceCall(number, null)
+                            },
+                            onDialVoicemail = onDialVoicemail,
+                            onAddContact = onEditContact,
+                        )
                     }
                 }
                 TopScrollScrim(
@@ -388,7 +407,7 @@ internal fun PhoneHome(
                 }
             }
 
-            // Floating top bar
+            // Floating top bar (brand pill + active call return banner)
             Column(
                 Modifier.align(Alignment.TopCenter).fillMaxWidth().statusBarsPadding()
                     .padding(start = 24.dp, end = 24.dp, top = 17.dp),
@@ -398,7 +417,7 @@ internal fun PhoneHome(
                     modifier = Modifier.fillMaxWidth().heightIn(min = 49.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    GlassSurface(input, tint = colours.surface.copy(alpha = 0.35f)) {
+                    GlassSurface(contentInput, tint = colours.surface.copy(alpha = 0.35f)) {
                         Row(
                             Modifier.sizeIn(minHeight = 42.dp).padding(horizontal = 14.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -408,27 +427,8 @@ internal fun PhoneHome(
                             Text("Glisscall", color = colours.onBackground, style = type.titleMedium)
                         }
                     }
-                    Spacer(Modifier.weight(1f))
-                    AnimatedVisibility(
-                        visible = activeTabIndex != 2,
-                        enter = fadeIn(tween(180)) + scaleIn(
-                            initialScale = 0.80f,
-                            animationSpec = spring(dampingRatio = 0.72f, stiffness = 420f),
-                        ),
-                        exit = fadeOut(tween(130)) + scaleOut(targetScale = 0.80f),
-                    ) {
-                        GlassSurface(
-                            input = input,
-                            modifier = Modifier.size(49.dp),
-                            tint = colours.primary.copy(alpha = 0.28f),
-                            onClick = { keypadOpen = true },
-                        ) {
-                            Glyph(Symbol.Keypad, "Open keypad", colours.onBackground, size = 22.dp)
-                        }
-                    }
                 }
 
-                // Active call return pill
                 AnimatedVisibility(visible = activeCall != null) {
                     if (activeCall != null) {
                         val elapsed = if (activeCall.connectTimeMillis > 0L) {
@@ -441,7 +441,7 @@ internal fun PhoneHome(
                             }
                         }
                         GlassSurface(
-                            input = input,
+                            input = contentInput,
                             modifier = Modifier.fillMaxWidth(),
                             tint = Color(0xFF1EB980).copy(alpha = 0.32f),
                             onClick = onReturnToCall,
@@ -471,7 +471,7 @@ internal fun PhoneHome(
                 }
             }
 
-            // Bottom floating refractive glass dock (Recents | Contacts | Settings + Search orb)
+            // Bottom floating refractive glass dock (Recents | Contacts | Settings | Keypad + Search orb)
             val searchPlaceholder = when {
                 compact -> "Search"
                 activeTabIndex == 1 -> "Search contacts"
@@ -482,7 +482,7 @@ internal fun PhoneHome(
                     .padding(horizontal = 18.dp, vertical = 12.dp),
             ) {
                 LiquidDock(
-                    input = input,
+                    input = contentInput,
                     tabs = PhoneDockTabs,
                     selectedIndex = activeTabIndex,
                     searching = searching,
@@ -499,7 +499,7 @@ internal fun PhoneHome(
                         activeTabIndex = index
                     },
                     onStartSearch = {
-                        if (activeTabIndex == 2) activeTabIndex = 0
+                        if (activeTabIndex >= 2) activeTabIndex = 0
                         searching = true
                     },
                     onCloseSearch = {
@@ -521,7 +521,7 @@ internal fun PhoneHome(
                 val title = overlayTarget.displayTitle(contactNames)
                 val photo = overlayTarget.contactPhoto(contactPhotos)
                 CallActionOverlay(
-                    input = input,
+                    input = contentInput,
                     visible = actionGroup != null,
                     group = overlayTarget,
                     title = title,
@@ -572,32 +572,6 @@ internal fun PhoneHome(
                     },
                 )
             }
-        }
-
-        // Liquid Glass Keypad Sheet
-        AnimatedVisibility(
-            visible = keypadOpen,
-            enter = slideInVertically(tween(300, easing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f))) { it } + fadeIn(tween(160)),
-            exit = slideOutVertically(tween(240, easing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f))) { it } + fadeOut(tween(140)),
-        ) {
-            LiquidKeypadSheet(
-                digits = dialDigits,
-                contacts = directoryContacts,
-                playTones = dialpadTones,
-                enableHaptics = keypadHaptics,
-                onDigitsChange = { dialDigits = it },
-                onPlaceCall = { number ->
-                    keypadOpen = false
-                    dialDigits = ""
-                    onPlaceCall(number, null)
-                },
-                onDialVoicemail = {
-                    keypadOpen = false
-                    onDialVoicemail()
-                },
-                onAddContact = { number -> onEditContact(number) },
-                onClose = { keypadOpen = false },
-            )
         }
     }
 }

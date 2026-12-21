@@ -27,15 +27,15 @@
 
 ## Features
 
-- **Floating refractive glass dock.** Move between **Recents**, **Contacts**, and **Settings** inside the exact same floating capsule as Glissend — live list refraction, velocity-stretched drag-scrubbing with haptic detents, and a detached expanding **Search** orb.
+- **Floating refractive glass dock.** Move between **Recents**, **Contacts**, **Settings**, and **Keypad** inside a floating capsule matching Glissend — live list refraction, velocity-stretched drag-scrubbing with haptic detents, and a detached expanding **Search** orb right after the keypad.
 - **Liquid & Frosted glass styles.** Switch in place under **Settings → Appearance** between clear refractive **Liquid glass** and satin **Frosted glass**, or toggle between **Glisscall green** and Android’s dynamic **Wallpaper theme** with ambient glows and Inter Variable typography.
 - **Recents with smart grouping & actions.** Filter instantly between **All** and **Missed** calls via the refractive segmented pill bar. Tap a row to call back, tap the info button for full chronological call history, **Message** (hands off to Glissend via `sms:`), **Copy**, **Block / Unblock**, or **Delete**. Long-press any entry for a liquid glass action overlay.
 - **One-tap Contacts calling.** Browse Android contacts alphabetically in the second dock tab with crisp contact photos and tap any entry to place a call immediately.
-- **Liquid glass dialer with T9 search.** Tap the floating top-right keypad orb for a sculpted 3×4 refractive keypad with live T9 contact matching, optional DTMF tones and haptics, long-press `0` for `+`, and long-press `1` for voicemail.
+- **Luminous liquid glass keypad with T9 search.** Tap the **Keypad** tab in the dock for a smooth 3×4 luminous glass dialer with live T9 contact chips, instant touch bloom, formatted tabular readout, **Add number** shortcut, voicemail button (or long-press `1`), long-press `0` for `+`, optional DTMF tones/haptics, and a glowing emerald filled call orb.
 - **Aesthetic liquid glass caller menu.** Full-screen `InCallService` UI for incoming, outgoing, and active calls with breathing glass halo rings, quick-reply SMS decline menu, silence control, multi-call swap/merge banner, audio route picker (Earpiece, Speaker, Bluetooth, Headset), and an inline DTMF keypad inside the glass deck.
 
 <p align="center">
-  <a href="docs/media/keypad-dark.webp"><img src="docs/media/keypad-dark.webp" width="43%" alt="Glisscall dark-mode liquid glass dialer keypad with T9 contact suggestions and luminous call pill"></a>
+  <a href="docs/media/keypad-dark.webp"><img src="docs/media/keypad-dark.webp" width="43%" alt="Glisscall dark-mode liquid glass keypad tab with formatted readout, T9 contact chips, luminous emerald call orb, and 4-tab floating dock"></a>
   <a href="docs/media/contacts-light.webp"><img src="docs/media/contacts-light.webp" width="43%" alt="Glisscall light-mode contacts directory tab with quick-call icons and floating glass bottom dock"></a>
 </p>
 

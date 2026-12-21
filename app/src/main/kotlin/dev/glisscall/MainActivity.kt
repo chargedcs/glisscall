@@ -16,7 +16,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -474,8 +477,9 @@ private fun DemoPhoneApp(
         if (snapshot.primaryCall != null) callerMinimised = false
     }
 
-    PhoneHome(
-        recents = recents,
+    Box(Modifier.then(if (hasCall && !callerMinimised) Modifier.clearAndSetSemantics {} else Modifier)) {
+        PhoneHome(
+            recents = recents,
         directoryContacts = directory,
         contactNames = null,
         contactPhotos = null,
@@ -533,6 +537,7 @@ private fun DemoPhoneApp(
             CallController.startDemoIncomingCall("+1 (202) 555-0110", "Mira Chen")
         },
     )
+    }
 
     AnimatedVisibility(
         visible = hasCall && !callerMinimised,
