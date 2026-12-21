@@ -1,0 +1,72 @@
+<p align="center">
+  <img src="docs/media/glisscall-logo.png" width="96" height="96" alt="Glisscall app icon">
+</p>
+
+<h1 align="center">Glisscall</h1>
+
+<p align="center">
+  <strong>Android calling in liquid glass.</strong><br>
+  Private, lightweight phone and dialer with live refraction, switchable glass styles, and fluid motion.
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#privacy-by-design">Privacy</a> ·
+  <a href="#suite-and-shared-ui">Shared UI</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="docs/development.md">Development</a> ·
+  <a href="UNLICENSE">Unlicense</a>
+</p>
+
+<p align="center">
+  <a href="docs/media/recents-light.webp"><img src="docs/media/recents-light.webp" width="43%" alt="Glisscall light-mode recents screen with All and Missed glass pill filter, fictional call history, and floating refractive glass bottom dock"></a>
+  <a href="docs/media/caller-dark.webp"><img src="docs/media/caller-dark.webp" width="43%" alt="Glisscall dark-mode liquid glass active caller menu with breathing halo, sculpted control deck, and End button"></a>
+</p>
+
+<p align="center"><sub>Light-mode recents and dark-mode liquid glass caller menu, captured on an Android 16 emulator with fictional calls.</sub></p>
+
+## Features
+
+- **Floating refractive glass dock.** Move between **Recents**, **Contacts**, and **Settings** inside the exact same floating capsule as Glissend — live list refraction, velocity-stretched drag-scrubbing with haptic detents, and a detached expanding **Search** orb.
+- **Liquid & Frosted glass styles.** Switch in place under **Settings → Appearance** between clear refractive **Liquid glass** and satin **Frosted glass**, or toggle between **Glisscall green** and Android’s dynamic **Wallpaper theme** with ambient glows and Inter Variable typography.
+- **Recents with smart grouping & actions.** Filter instantly between **All** and **Missed** calls via the refractive segmented pill bar. Tap a row to call back, tap the info button for full chronological call history, **Message** (hands off to Glissend via `sms:`), **Copy**, **Block / Unblock**, or **Delete**. Long-press any entry for a liquid glass action overlay.
+- **One-tap Contacts calling.** Browse Android contacts alphabetically in the second dock tab with crisp contact photos and tap any entry to place a call immediately.
+- **Liquid glass dialer with T9 search.** Tap the floating top-right keypad orb for a sculpted 3×4 refractive keypad with live T9 contact matching, optional DTMF tones and haptics, long-press `0` for `+`, and long-press `1` for voicemail.
+- **Aesthetic liquid glass caller menu.** Full-screen `InCallService` UI for incoming, outgoing, and active calls with breathing glass halo rings, quick-reply SMS decline menu, silence control, multi-call swap/merge banner, audio route picker (Earpiece, Speaker, Bluetooth, Headset), and an inline DTMF keypad inside the glass deck.
+
+<p align="center">
+  <a href="docs/media/keypad-dark.webp"><img src="docs/media/keypad-dark.webp" width="43%" alt="Glisscall dark-mode liquid glass dialer keypad with T9 contact suggestions and luminous call pill"></a>
+  <a href="docs/media/contacts-light.webp"><img src="docs/media/contacts-light.webp" width="43%" alt="Glisscall light-mode contacts directory tab with quick-call icons and floating glass bottom dock"></a>
+</p>
+
+<p align="center"><sub>Liquid glass dialer keypad with T9 matching and light-mode contacts directory tab, captured on an Android 16 emulator.</sub></p>
+
+## Privacy by design
+
+- **No account, analytics, or internet permission.** Glisscall never phones home, never logs phone numbers, caller identities, call history, or DTMF digits, and keeps Android backup and device transfer disabled for app-private data.
+- **System telephony & minimal exports.** Android’s `CallLog` and `TelecomManager` remain the single source of truth. Only `MainActivity` and the `BIND_INCALL_SERVICE`-protected `GlisscallInCallService` are exported.
+- **Private ongoing notifications.** Ongoing call notifications use `VISIBILITY_PRIVATE`, while incoming full-screen alerts expose Answer/Decline controls under `VISIBILITY_PUBLIC`.
+
+## Suite and shared UI
+
+Glisscall is the second app in the Gliss suite alongside [Glissend](../glissend). Both apps share the separate [GlissUI](../glissui) library (`dev.gliss:glissui:0.1.0`) for theme tokens, Inter Variable typography, Haze Glass 2.1.0 optics, floating dock physics, shared vector glyphs, contacts directory UI, and the Settings layout so both apps stay visually identical.
+
+## Getting started
+
+Glisscall supports **Android 13 or later**.
+
+Install a signed APK, open Glisscall, and choose **Set as default phone app**. Android asks you to confirm the switch.
+
+To build from source on x86-64 Linux with Nix (with `../glissui` checked out beside this repository, or published via `mavenLocal()`):
+
+```sh
+nix develop
+./gradlew :app:assembleRelease :app:lintRelease
+bash scripts/verify-release.sh
+```
+
+See the [development guide](docs/development.md) for SDK, emulator, smoke test, and signing details.
+
+## Licence
+
+Glisscall’s original code is dedicated to the public domain under the [Unlicense](UNLICENSE). Haze Glass 2.1.0 and the Gradle wrapper use [Apache 2.0](app/src/main/assets/licenses/Apache-2.0.txt). Inter uses the [SIL Open Font License](app/src/main/assets/licenses/Inter-OFL.txt). The APK includes the project licence and [third-party notices](app/src/main/assets/licenses/Third-party.txt).

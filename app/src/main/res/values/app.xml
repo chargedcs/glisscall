@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Glisscall</string>
+    <color name="glisscall_icon_background">#102A42</color>
+    <style name="Theme.Glisscall" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">#071422</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

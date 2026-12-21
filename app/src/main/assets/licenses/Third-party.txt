@@ -1,0 +1,13 @@
+Glisscall uses the shared GlissUI library (Unlicense) and the following third-party components.
+
+Haze Glass 2.1.0
+Copyright 2024 Chris Banes
+Licensed under the Apache License, Version 2.0, included as Apache-2.0.txt.
+Source: https://github.com/chrisbanes/haze/tree/2.1.0
+
+Inter Variable
+Licensed under the SIL Open Font License, Version 1.1, included as Inter-OFL.txt.
+Source: https://github.com/rsms/inter
+
+Gradle Wrapper
+Licensed under the Apache License, Version 2.0, included as Apache-2.0.txt.
