@@ -1,10 +1,10 @@
 # Development
 
-Glisscall is a single-module Kotlin and Jetpack Compose Android phone app backed by the shared [GlissUI](../../glissui) design-system library (`dev.gliss:glissui:0.1.0`). When `../glissui` is checked out beside this repository, `settings.gradle.kts` automatically substitutes it as a Gradle composite build; otherwise it falls back to `mavenLocal()`. Override the path with `-PglissuiDir=<path>` or `GLISSUI_DIR`.
+Glisscall is a single-module Kotlin and Jetpack Compose Android phone app backed by the shared [GlissUI](https://worktree.ca/charged/glissui) design-system library ([GitHub mirror](https://github.com/chargedcs/glissui), `dev.gliss:glissui:0.1.0`). When `../glissui` is checked out beside this repository, `settings.gradle.kts` automatically substitutes it as a Gradle composite build; otherwise it falls back to `mavenLocal()`. Override the path with `-PglissuiDir=<path>` or `GLISSUI_DIR`.
 
 | Path | Purpose |
 | --- | --- |
-| `app/src/main/kotlin/dev/glisscall/ui/` | Screens (`PhoneHome`, `RecentsTab`, `CallDetailsSheet`, `LiquidKeypadSheet`, `CallerScreen`) |
+| `app/src/main/kotlin/dev/glisscall/ui/` | Screens (`PhoneHome`, `RecentsTab`, `CallDetailsSheet`, `KeypadTab`, `CallerScreen`) |
 | `app/src/main/kotlin/dev/glisscall/phone/` | Android Telecom `InCallService`, call controller, call log store, notifications, DTMF feedback |
 | `scripts/` | Release verification, signing helper, and emulator UI smoke tests |
 | `docs/` | Development guide and README media |

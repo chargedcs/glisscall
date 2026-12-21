@@ -1,6 +1,6 @@
 # Glisscall
 
-Glisscall is an original, privacy-first Android phone app with live refractive controls, built as the second app in the Gliss suite alongside [Glissend](../glissend). Both apps share the [GlissUI](../glissui) design-system library. Start with [the development guide](docs/development.md).
+Glisscall is an original, privacy-first Android phone app with live refractive controls, built as the second app in the Gliss suite alongside [Glissend](https://worktree.ca/charged/glissend). Both apps share the [GlissUI](https://worktree.ca/charged/glissui) design-system library ([GitHub mirror](https://github.com/chargedcs/glissui)). Start with [the development guide](docs/development.md).
 
 - Work on `master`. Commit only verified features, with both author and committer set to `Gemini <200291788+gemini-code-assist@users.noreply.github.com>` for the commit. Leave global Git identity alone.
 - Keep SDKs, Gradle caches, emulator state, samples, and traces local. Run `nix develop` from the Git checkout so ignored local artifacts stay out of the flake input.

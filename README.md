@@ -49,7 +49,7 @@
 
 ## Suite and shared UI
 
-Glisscall is the second app in the Gliss suite alongside [Glissend](../glissend). Both apps share the separate [GlissUI](../glissui) library (`dev.gliss:glissui:0.1.0`) for theme tokens, Inter Variable typography, Haze Glass 2.1.0 optics, floating dock physics, shared vector glyphs, contacts directory UI, and the Settings layout so both apps stay visually identical.
+Glisscall is the second app in the Gliss suite alongside [Glissend](https://worktree.ca/charged/glissend). Both apps share the separate [GlissUI](https://worktree.ca/charged/glissui) library ([GitHub mirror](https://github.com/chargedcs/glissui), `dev.gliss:glissui:0.1.0`) for theme tokens, Inter Variable typography, Haze Glass 2.1.0 optics, floating dock physics, shared vector glyphs, contacts directory UI, and the Settings layout so both apps stay visually identical.
 
 ## Getting started
 
@@ -57,7 +57,7 @@ Glisscall supports **Android 13 or later**.
 
 Install a signed APK, open Glisscall, and choose **Set as default phone app**. Android asks you to confirm the switch.
 
-To build from source on x86-64 Linux with Nix (with `../glissui` checked out beside this repository, or published via `mavenLocal()`):
+To build from source on x86-64 Linux with Nix (with [GlissUI](https://worktree.ca/charged/glissui) checked out beside this repository as `../glissui`, or published via `mavenLocal()`):
 
 ```sh
 nix develop
@@ -66,6 +66,12 @@ bash scripts/verify-release.sh
 ```
 
 See the [development guide](docs/development.md) for SDK, emulator, smoke test, and signing details.
+
+## Project links
+
+- **Source Code**: [worktree.ca/charged/glisscall](https://worktree.ca/charged/glisscall)
+- **Shared UI Library (GlissUI)**: [worktree.ca/charged/glissui](https://worktree.ca/charged/glissui) ([GitHub mirror](https://github.com/chargedcs/glissui))
+- **Companion App (Glissend)**: [worktree.ca/charged/glissend](https://worktree.ca/charged/glissend) ([GitHub mirror](https://github.com/chargedcs/glissend))
 
 ## Licence
 
