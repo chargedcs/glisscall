@@ -6,13 +6,13 @@
 
 <p align="center">
   <strong>Android calling in liquid glass.</strong><br>
-  Private, lightweight phone and dialer with live refraction, switchable glass styles, and fluid motion.
+  Fast, private, FOSS phone and dialer with live refraction, switchable glass styles, and fluid motion — part of <strong>Glissuite</strong>.
 </p>
 
 <p align="center">
   <a href="#features">Features</a> ·
   <a href="#privacy-by-design">Privacy</a> ·
-  <a href="#suite-and-shared-ui">Shared UI</a> ·
+  <a href="#glissuite">Glissuite</a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="docs/development.md">Development</a> ·
   <a href="UNLICENSE">Unlicense</a>
@@ -47,9 +47,9 @@
 - **System telephony & minimal exports.** Android’s `CallLog` and `TelecomManager` remain the single source of truth. Only `MainActivity` and the `BIND_INCALL_SERVICE`-protected `GlisscallInCallService` are exported.
 - **Private ongoing notifications.** Ongoing call notifications use `VISIBILITY_PRIVATE`, while incoming full-screen alerts expose Answer/Decline controls under `VISIBILITY_PUBLIC`.
 
-## Suite and shared UI
+## Glissuite
 
-Glisscall is the second app in the Gliss suite alongside [Glissend](https://worktree.ca/charged/glissend). Both apps share the separate [GlissUI](https://worktree.ca/charged/glissui) library ([GitHub mirror](https://github.com/chargedcs/glissui), `dev.gliss:glissui:0.1.0`) for theme tokens, Inter Variable typography, Haze Glass 2.1.0 optics, floating dock physics, shared vector glyphs, contacts directory UI, and the Settings layout so both apps stay visually identical.
+Glisscall is part of **Glissuite** — a suite of fast, privacy-respecting FOSS Android apps with a unified liquid glass aesthetic — alongside [Glissend](https://worktree.ca/charged/glissend) ([GitHub mirror](https://github.com/chargedcs/glissend)). Both apps share the [GlissUI](https://worktree.ca/charged/glissui) design-system backbone ([GitHub mirror](https://github.com/chargedcs/glissui), `dev.gliss:glissui:0.1.0`) for theme tokens, Inter Variable typography, Haze Glass 2.1.0 optics, floating dock physics, shared vector glyphs, contacts directory UI, and the Settings layout so both apps stay visually identical.
 
 ## Getting started
 
@@ -70,6 +70,7 @@ See the [development guide](docs/development.md) for SDK, emulator, smoke test, 
 ## Project links
 
 - **Source Code**: [worktree.ca/charged/glisscall](https://worktree.ca/charged/glisscall)
+- **Source Code (Mirror)**: [github.com/chargedcs/glisscall](https://github.com/chargedcs/glisscall)
 - **Shared UI Library (GlissUI)**: [worktree.ca/charged/glissui](https://worktree.ca/charged/glissui) ([GitHub mirror](https://github.com/chargedcs/glissui))
 - **Companion App (Glissend)**: [worktree.ca/charged/glissend](https://worktree.ca/charged/glissend) ([GitHub mirror](https://github.com/chargedcs/glissend))
 
