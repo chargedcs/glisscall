@@ -49,7 +49,7 @@
 
 ## Glissuite
 
-Glisscall is part of **Glissuite** — a suite of fast, privacy-respecting FOSS Android apps with a unified liquid glass aesthetic — alongside [Glissend](https://worktree.ca/charged/glissend) ([GitHub mirror](https://github.com/chargedcs/glissend)). Both apps share the [GlissUI](https://worktree.ca/charged/glissui) design-system backbone ([GitHub mirror](https://github.com/chargedcs/glissui), `dev.gliss:glissui:0.1.0`) for theme tokens, Inter Variable typography, Haze Glass 2.1.0 optics, floating dock physics, shared vector glyphs, contacts directory UI, and the Settings layout so both apps stay visually identical.
+Glisscall is part of **Glissuite** — a suite of fast, privacy-respecting FOSS Android apps with a unified liquid glass aesthetic — alongside [Glissend](https://worktree.ca/charged/glissend) ([GitHub mirror](https://github.com/chargedcs/glissend)) and [Glisscalc](https://worktree.ca/charged/glisscalc) ([GitHub mirror](https://github.com/chargedcs/glisscalc)). All three apps share the [GlissUI](https://worktree.ca/charged/glissui) design-system backbone ([GitHub mirror](https://github.com/chargedcs/glissui), `dev.gliss:glissui:0.1.0`) for theme tokens, Inter Variable typography, Haze Glass 2.1.0 optics, floating dock physics, shared vector glyphs, contacts directory UI, and the Settings layout.
 
 ## Getting started
 
@@ -73,6 +73,7 @@ See the [development guide](docs/development.md) for SDK, emulator, smoke test, 
 - **Source Code (Mirror)**: [github.com/chargedcs/glisscall](https://github.com/chargedcs/glisscall)
 - **Shared UI Library (GlissUI)**: [worktree.ca/charged/glissui](https://worktree.ca/charged/glissui) ([GitHub mirror](https://github.com/chargedcs/glissui))
 - **Companion App (Glissend)**: [worktree.ca/charged/glissend](https://worktree.ca/charged/glissend) ([GitHub mirror](https://github.com/chargedcs/glissend))
+- **Companion App (Glisscalc)**: [worktree.ca/charged/glisscalc](https://worktree.ca/charged/glisscalc) ([GitHub mirror](https://github.com/chargedcs/glisscalc))
 
 ## Licence
 
